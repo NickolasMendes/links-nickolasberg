@@ -186,6 +186,10 @@ h1 {
 .qr { margin-top: 24px; padding: 24px 24px 0; border-top: 1px solid var(--linha); }
 
 .qr-papel {
+  display: block;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .12s ease;
   width: 216px;
   margin: 0 auto;
   padding: 18px 18px 14px;
@@ -194,7 +198,67 @@ h1 {
   border-radius: 18px;
   border: 1.5px solid var(--latao);
 }
+.qr-papel:disabled { cursor: default; }
+.qr-papel:not(:disabled):active { transform: scale(.97); }
 .qr-svg { display: block; width: 100%; height: auto; }
+
+/* ---------- QR em tela cheia (estilo Google Wallet) ---------- */
+.qr-tela {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 72px 24px 40px;
+  background: linear-gradient(180deg, var(--capa-claro) 0%, var(--capa) 70%);
+  color: var(--creme);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  touch-action: none;
+  user-select: none;
+  transition: transform .25s cubic-bezier(0.23, 1, 0.32, 1), opacity .25s ease;
+}
+.qr-tela[open] { display: flex; animation: qr-entrar .25s cubic-bezier(0.23, 1, 0.32, 1); }
+.qr-tela.arrastando { transition: none; }
+.qr-tela::backdrop { background: var(--capa); }
+
+@keyframes qr-entrar { from { opacity: 0; transform: scale(.96); } }
+
+.qr-fechar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(250, 248, 241, .1);
+  color: var(--creme);
+  cursor: pointer;
+}
+.qr-fechar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.qr-fechar:focus-visible { outline: 2px solid var(--latao); outline-offset: 3px; }
+
+.qr-tela-topo { display: flex; align-items: center; gap: 12px; }
+.qr-tela-topo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--latao); }
+.qr-tela-topo p { font-size: 1.25rem; font-weight: 600; }
+
+.qr-tela-codigo {
+  width: min(320px, 100%);
+  padding: 20px;
+  background: #fff;
+  border-radius: 20px;
+}
+.qr-tela-codigo svg { display: block; width: 100%; height: auto; }
+
+.qr-tela-link { color: var(--latao); font-size: .95rem; }
 .qr-nome { margin-top: 12px; font-weight: 600; font-size: .95rem; }
 .qr-dica { font-size: .78rem; color: var(--texto-suave); }
 
@@ -211,5 +275,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline
 .rodape { margin-top: auto; padding-top: 28px; font-size: .85rem; color: var(--texto-suave); }
 
 @media (prefers-reduced-motion: reduce) {
-  .botao, .link, .link .seta { transition: none; }
+  .botao, .link, .link .seta, .qr-papel, .qr-tela { transition: none; }
+  .qr-tela[open] { animation: none; }
 }
