@@ -334,6 +334,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline
   .links li:nth-child(2) { animation-delay: .81s; }
   .links li:nth-child(3) { animation-delay: .87s; }
   .links li:nth-child(4) { animation-delay: .93s; }
+
+  /* tudo abaixo dos links entra na mesma sequência */
+  .qr { animation: entrar .35s cubic-bezier(0.23, 1, 0.32, 1) .99s backwards; }
+  .rodape { animation: entrar .35s cubic-bezier(0.23, 1, 0.32, 1) 1.05s backwards; }
 }
 
 @keyframes chegar  { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg) scale(.98); } }
