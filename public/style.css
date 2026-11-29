@@ -1,13 +1,19 @@
-/* Paleta dos vídeos do @dev.nickolasberg: fundo sálvia, cartão creme claro, detalhes em verde escuro */
+/* Mistura das duas versões: capa escura com dourado (v1) em cima,
+   parte de baixo na paleta dos vídeos do @dev.nickolasberg (v2) */
 :root {
   --salvia: #dfe6d2;
   --creme: #faf8f1;
   --verde: #2b3a1d;
-  --verde-medio: #4f5b36;
+  --capa: #1f2916;
+  --capa-claro: #2c3920;
+  --latao: #d4b76c;
+  --latao-escuro: #b39550;
   --grafite: #1e2a38;
   --texto-suave: #56604a;
+  --creme-suave: #c9c6b2;
   --linha: rgba(43, 58, 29, .14);
   --ok: #3f7d2c;
+  --ok-claro: #a5d67f;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,16 +44,19 @@ body {
   box-shadow: 0 24px 48px -24px rgba(43, 58, 29, .45);
 }
 
-/* Topo: planta do site */
-.planta {
-  height: 168px;
-  color: var(--salvia);
-  background: var(--verde);
+/* ---------- Capa escura (v1) ---------- */
+.capa {
+  background: linear-gradient(180deg, var(--capa-claro) 0%, var(--capa) 60%);
+  color: var(--creme);
+  padding-bottom: 26px;
+  border-bottom: 2px solid var(--latao);
 }
+
+.planta { height: 168px; color: var(--latao); }
 .planta svg { width: 100%; height: 100%; display: block; }
-.traco { opacity: .9; }
-.cotas { opacity: .5; }
-.cota-txt { font: 300 9px "Lexend", sans-serif; fill: var(--salvia); opacity: .75; letter-spacing: .04em; }
+.traco { opacity: .85; }
+.cotas { opacity: .45; }
+.cota-txt { font: 300 9px "Lexend", sans-serif; fill: var(--latao); opacity: .75; letter-spacing: .04em; }
 
 .foto {
   position: relative;
@@ -58,9 +67,9 @@ body {
   height: 112px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--verde);
-  outline: 6px solid var(--creme);
-  background: var(--salvia);
+  border: 3px solid var(--latao);
+  outline: 6px solid var(--capa-claro);
+  background: var(--verde);
 }
 
 .perfil { padding: 0 24px; }
@@ -71,7 +80,7 @@ h1 {
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.2;
-  color: var(--verde);
+  color: var(--creme);
   text-wrap: balance;
 }
 
@@ -82,25 +91,26 @@ h1 {
   margin-top: 8px;
   font-size: .85rem;
   font-weight: 500;
-  color: var(--ok);
+  color: var(--ok-claro);
 }
 .ponto {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 3px rgba(63, 125, 44, .18);
+  background: var(--ok-claro);
+  box-shadow: 0 0 0 3px rgba(165, 214, 127, .2);
 }
 
 .subtitulo {
   margin: 6px auto 0;
   max-width: 30ch;
-  color: var(--texto-suave);
+  color: var(--creme-suave);
+  font-weight: 300;
   text-wrap: pretty;
 }
 
 /* ---------- Botões ---------- */
-.acoes { display: grid; gap: 10px; padding: 24px 24px 8px; }
+.acoes { display: grid; gap: 10px; padding: 24px 24px 0; }
 
 .botao {
   display: flex;
@@ -116,13 +126,22 @@ h1 {
   font: 500 1rem "Lexend", sans-serif;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color .2s ease, transform .12s ease;
+  transition: background-color .2s ease, border-color .2s ease, transform .12s ease;
 }
 .botao:hover { background: var(--salvia); }
 .botao:active { transform: scale(.97); }
 
-.botao--principal { background: var(--verde); color: var(--creme); font-weight: 600; }
-.botao--principal:hover { background: var(--verde-medio); border-color: var(--verde-medio); }
+/* botões dentro da capa escura */
+.capa .botao { border-color: rgba(212, 183, 108, .55); color: var(--creme); }
+.capa .botao:hover { background: rgba(212, 183, 108, .12); border-color: var(--latao); }
+
+.capa .botao--principal {
+  background: linear-gradient(180deg, #e2c77f 0%, var(--latao-escuro) 100%);
+  border-color: transparent;
+  color: #1a1f12;
+  font-weight: 600;
+}
+.capa .botao--principal:hover { background: linear-gradient(180deg, #ecd491 0%, #c2a35b 100%); border-color: transparent; }
 
 .botao svg, .link svg {
   width: 20px;
@@ -135,8 +154,8 @@ h1 {
   stroke-linejoin: round;
 }
 
-/* ---------- Lista de links ---------- */
-.links { list-style: none; margin: 8px 24px 0; text-align: left; }
+/* ---------- Lista de links (v2) ---------- */
+.links { list-style: none; margin: 12px 24px 0; text-align: left; }
 .links li + li { border-top: 1px solid var(--linha); }
 
 .link {
@@ -160,7 +179,7 @@ h1 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.link .seta { width: 18px; height: 18px; color: var(--texto-suave); transition: transform .2s ease; }
+.link .seta { width: 18px; height: 18px; color: var(--latao-escuro); transition: transform .2s ease; }
 .link:hover .seta { transform: translateX(3px); color: var(--verde); }
 
 /* ---------- QR code ---------- */
@@ -173,6 +192,7 @@ h1 {
   background: var(--salvia);
   color: var(--verde);
   border-radius: 18px;
+  border: 1.5px solid var(--latao);
 }
 .qr-svg { display: block; width: 100%; height: auto; }
 .qr-nome { margin-top: 12px; font-weight: 600; font-size: .95rem; }
@@ -186,6 +206,7 @@ h1 {
 
 /* ---------- Geral ---------- */
 a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+.capa a:focus-visible { outline-color: var(--latao); }
 
 .rodape { margin-top: auto; padding-top: 28px; font-size: .85rem; color: var(--texto-suave); }
 
