@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Fonte da imagem de Story (public/img/story.jpg). Não é publicada.
+     Gerar: msedge --headless --window-size=1080,1920 --screenshot=story.png file:///.../story/story.html
+     e converter pra JPG (ver README). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --capa: #1f2916; --capa-claro: #2c3920; --latao: #d4b76c; --creme: #faf8f1; --creme-suave: #c9c6b2; --grafite: #1e2a38; --salvia: #dfe6d2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: "Lexend", sans-serif;
+    color: var(--creme);
+    background:
+      linear-gradient(rgba(212,183,108,.07) 1px, transparent 1px) 0 0 / 54px 54px,
+      linear-gradient(90deg, rgba(212,183,108,.07) 1px, transparent 1px) 0 0 / 54px 54px,
+      linear-gradient(180deg, var(--capa-claro) 0%, var(--capa) 65%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 230px 80px 0;
+  }
+  .planta { width: 860px; height: 290px; color: var(--latao); }
+  .planta svg { width: 100%; height: 100%; }
+  .foto {
+    width: 300px; height: 300px; border-radius: 50%; object-fit: cover;
+    border: 8px solid var(--latao); outline: 18px solid var(--capa-claro);
+    margin-top: -150px; position: relative;
+  }
+  h1 { margin-top: 36px; font-size: 104px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .sub { margin-top: 18px; font-size: 44px; font-weight: 300; color: var(--creme-suave); line-height: 1.35; }
+  .chamada {
+    margin-top: 56px; width: 100%;
+    background: var(--creme); color: var(--grafite);
+    border-radius: 44px; padding: 48px 56px;
+    border: 4px solid var(--latao);
+  }
+  .chamada p { font-size: 54px; font-weight: 600; line-height: 1.25; }
+  .chamada span { display: block; margin-top: 18px; font-size: 38px; font-weight: 400; color: #56604a; }
+  .insta {
+    margin-top: 52px; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 22px;
+    background: linear-gradient(180deg, #e2c77f 0%, #b39550 100%);
+    color: #1a1f12; border-radius: 999px; padding: 28px 50px;
+    font-size: 44px; font-weight: 600;
+  }
+  .insta svg { width: 58px; height: 58px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .site { margin-top: 28px; font-size: 40px; color: var(--latao); }
+</style>
+</head>
+<body>
+  <div class="planta">
+    <svg viewBox="0 0 400 147" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <g opacity=".85">
+        <rect x="20" y="10" width="360" height="160" rx="10"/>
+        <path d="M20 32h360"/>
+        <circle cx="35" cy="21" r="3.5"/><circle cx="47" cy="21" r="3.5"/><circle cx="59" cy="21" r="3.5"/>
+        <rect x="130" y="16" width="170" height="10" rx="5"/>
+        <rect x="38" y="48" width="100" height="10" rx="2"/>
+        <rect x="38" y="66" width="72" height="6" rx="2"/>
+        <rect x="38" y="78" width="86" height="6" rx="2"/>
+        <rect x="38" y="94" width="48" height="14" rx="7"/>
+        <rect x="282" y="46" width="82" height="58" rx="4"/>
+        <path d="M282 104l24-24 16 16 11-9 31 17"/>
+        <circle cx="344" cy="62" r="5"/>
+      </g>
+    </svg>
+  </div>
+  <img class="foto" src="../public/img/foto.jpg" alt="">
+  <h1>Nickolas Berg</h1>
+  <p class="sub">Desenvolvedor de sites, sistemas<br>e automações com IA</p>
+
+  <div class="chamada">
+    <p>Seu negócio precisa de um site ou de parar de perder tempo com tarefa repetida?</p>
+    <span>Eu faço isso. Me chama.</span>
+  </div>
+
+  <div class="insta">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+    Segue lá: @dev.nickolasberg
+  </div>
+  <p class="site">nickolasberg.pages.dev</p>
+</body>
+</html>

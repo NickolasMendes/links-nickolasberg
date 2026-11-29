@@ -19,17 +19,57 @@
     );
   }
 
+  // Imagem de Story (img/story.jpg, ~150 KB). Só é baixada quando a pessoa chega perto
+  // dos botões, pra não pesar na abertura da página com internet fraca.
+  var texto = "Conheça o trabalho do Nickolas Berg: sites, sistemas e automações com IA. Segue lá no Insta @dev.nickolasberg";
+  var imagem = null;
+
+  function baixarImagem() {
+    if (imagem || !navigator.canShare) return;
+    imagem = fetch("img/story.jpg")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.blob();
+      })
+      .then(function (b) {
+        var arquivo = new File([b], "nickolas-berg.jpg", { type: "image/jpeg" });
+        return navigator.canShare({ files: [arquivo] }) ? arquivo : null;
+      })
+      .catch(function () { return null; }); // sem a imagem, compartilha só o link
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (itens, obs) {
+      if (itens[0].isIntersecting) { baixarImagem(); obs.disconnect(); }
+    }, { rootMargin: "300px" }).observe(caixa);
+  }
+  caixa.addEventListener("pointerdown", baixarImagem);
+
+  function compartilhar() {
+    if (!navigator.share) return copiar();
+    // Copia o link em silêncio: no Story, é só colar na figurinha "Link"
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+    baixarImagem();
+    Promise.resolve(imagem).then(function (arquivo) {
+      var dados = arquivo
+        ? { files: [arquivo], title: "Nickolas Berg | Desenvolvedor", text: texto + "\n" + url }
+        : { title: "Nickolas Berg | Desenvolvedor", text: texto, url: url };
+      return navigator.share(dados).then(function () {
+        if (arquivo) avisar("No Story, use a figurinha Link: o endereço já está copiado");
+      });
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      // Alguns celulares recusam arquivo: tenta só com o link
+      navigator.share({ title: "Nickolas Berg | Desenvolvedor", text: texto, url: url })
+        .catch(function (e2) { if (e2 && e2.name !== "AbortError") copiar(); });
+    });
+  }
+
   caixa.addEventListener("click", function (e) {
     var botao = e.target.closest("button");
     if (!botao) return;
     if (botao.dataset.acao === "copiar") return copiar();
-    if (navigator.share) {
-      navigator.share({ title: "Nickolas Berg | Desenvolvedor", url: url }).catch(function (err) {
-        if (err && err.name !== "AbortError") copiar();
-      });
-    } else {
-      copiar();
-    }
+    compartilhar();
   });
 
   caixa.hidden = false;
