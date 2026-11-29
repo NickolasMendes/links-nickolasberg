@@ -265,6 +265,8 @@ h1 {
 .compartilhar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .compartilhar[hidden] { display: none; }
 .botao--mini { min-height: 46px; font-size: .9rem; padding: 10px 8px; gap: 8px; white-space: nowrap; }
+.botao--story { grid-column: 1 / -1; background: var(--verde); color: var(--creme); }
+.botao--story:hover { background: #4f5b36; border-color: #4f5b36; }
 
 .aviso { min-height: 1.5em; margin-top: 8px; font-size: .85rem; color: var(--verde); }
 
