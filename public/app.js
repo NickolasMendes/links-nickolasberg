@@ -1,3 +1,7 @@
+// Ao abrir ou recarregar, sempre começa no topo do cartão (o navegador costuma voltar pro ponto onde a pessoa estava).
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("load", function () { if (!location.hash) window.scrollTo(0, 0); });
+
 // Botões "Compartilhar" e "Copiar link". Sem JavaScript, a página funciona igual (só não mostra esses dois).
 (function () {
   var url = "https://nickolasberg.pages.dev/";
